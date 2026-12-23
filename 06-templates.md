@@ -143,3 +143,19 @@ The inventory. One row per thing worth testing, in a spreadsheet or a markdown t
 
 **Hit looks like** Ten priority-1 rows means nothing is priority 1, so cap it at five. Keep the status current and delete rows that are pure noise. The target note holds the detail, the sheet holds the ranking.
 
+
+
+### Lessons file
+
+`lessons.md`, one per hunter, kept out of the repo. Three lines per lesson, written the same day.
+
+```markdown
+# Lessons
+
+## <bug class>
+- **Tell:** what made me look there.
+- **Check:** the test to add to the section that missed it.
+- **Reported:** date, program type, outcome.
+```
+
+**Hit looks like** A lesson that changes a checklist line or a habit. Anything else is a note, and notes belong in the target note, not here.
