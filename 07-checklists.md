@@ -56,7 +56,7 @@ Thirty minutes of cheap checks for when a session is going nowhere.
 6. **Old API version:** `/api/v1` where the app uses `/v2`.
 7. **CORS:** `Origin: https://evil.com` on an authenticated endpoint.
 8. **Error harvest:** a bad type, bad JSON, a huge number, then read the responses.
-9. **Takeover scan** on the host list you already have: `nuclei -t takeovers`.
+9. **Takeover scan** on the host list you already have: `nuclei -l hosts.txt -tags takeover`.
 10. **JS grep** for `api`, `internal`, `admin`, `token`, `key` in bundles you already downloaded.
 
 **Hit looks like** A hit means stop the checklist and follow it until it is proven or dead. Nothing hitting is normal and it is information: the easy layer is gone, so go back to the inventory or write the session up.
