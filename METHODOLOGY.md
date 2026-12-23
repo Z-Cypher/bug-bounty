@@ -245,10 +245,11 @@ Everything below is mapping, not hunting. Do the whole of it before you start on
 **The 20-minute pass.** When you only have time for the basics, this is the order:
 
 ```bash
-subfinder -d domain -all -recursive -silent > domains.txt      # collect subdomains
-cat domains.txt | httpx -td -title -sc > live.domains.txt       # filter live hosts
-cat live.domains.txt | grep "\.js" | httpx -mc 200 > js.txt     # JS files
-cat live.domains.txt | waybackurls > urls.txt                   # old URLs
+subfinder -d example.com -all -recursive -silent > domains.txt         # collect subdomains
+cat domains.txt | httpx -td -title -sc -silent > live.domains.txt      # filter live hosts
+awk '{print $1}' live.domains.txt > live-urls.txt                      # hosts only, for the tools below
+cat live-urls.txt | katana -silent | grep '\.js$' | sort -u > js.txt   # JS files
+cat live-urls.txt | waybackurls | sort -u > urls.txt                   # old URLs
 # then start hacking
 ```
 
@@ -283,7 +284,7 @@ Hostnames without touching the target. Quiet, and usually enough to start.
 subfinder -d example.com -all -silent > subs1.txt
 amass enum -passive -d example.com -o subs2.txt
 assetfinder --subs-only example.com > subs3.txt
-cat subs1.txt subs2.txt subs3.txt crtsh.txt | sort -u > subs-all.txt
+cat subs1.txt subs2.txt subs3.txt | sort -u > subs-all.txt
 dnsx -l subs-all.txt -a -cname -resp -silent -o resolved.txt
 ```
 
@@ -304,6 +305,7 @@ The biggest hostname list for free. Certificate transparency is the best single 
 ```bash
 curl -s "https://crt.sh/?q=%25.example.com&output=json" \
   | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u > crtsh.txt
+sort -u crtsh.txt subs-all.txt -o subs-all.txt   # fold certificates into the 0.2 list
 
 dig +short example.com ANY
 dig +short _dmarc.example.com TXT
@@ -753,7 +755,7 @@ Making the app do what it never meant to, with valid requests only. The checklis
 - [ ] Change method and play
 - [ ] 2,147,483,678
 - [ ] Try reset password
-- [ ] Try integer or and decimal
+- [ ] Try integer and decimal
 - [ ] Try to delete parameters
 - [ ] Write the flow down, then skip a step: call the final endpoint directly, call step 3 before step 2, send "confirm payment" without paying
 - [ ] Abuse trials, credits, invites: trial, cancel, trial again; transfer credits; spend one from two tabs; accept an invite into another org; keep access after removal
@@ -914,7 +916,7 @@ Your JavaScript running in someone else's browser where it matters. Prove the se
 - [ ] Try hex
 - [ ] Try double URL encoded
 - [ ] `alert`, `confirm`, `print`, `write`, `prompt`
-- [ ] Search about the version (like Angular) and try to get XSS from it
+- [ ] Look up the framework version (Angular, jQuery, old libraries) for a known XSS gadget
 - [ ] Do not give up
 - [ ] Send a unique marker and find where it lands: body, attribute, script, JSON, header
 - [ ] Go blind where staff read data: tickets, feedback, user agent, referer, file names. The payload calls back with the DOM and cookies
@@ -1112,7 +1114,7 @@ The same request many times at the same instant, for an effect intended once. Th
 
 ### 16. 2FA
 
-The second factor, bypassed. Each of the four lines above is a different bug.
+The second factor, bypassed. Each line above is a different bypass, and the first four are the classic ones.
 
 - [ ] Try brute force
 - [ ] Drop page of OTP
@@ -1138,7 +1140,7 @@ The second factor, bypassed. Each of the four lines above is a different bug.
 
 ### 17. JWT
 
-The token the server trusts too much. The four lines above are the four attacks.
+The token the server trusts too much. The first six lines above are the six attacks.
 
 - [ ] Basic attack: decode it, read every claim, and see which one the server acts on
 - [ ] Try sign none
@@ -1647,6 +1649,21 @@ The inventory. One row per thing worth testing, in a spreadsheet or a markdown t
 
 **Hit looks like** Ten priority-1 rows means nothing is priority 1, so cap it at five. Keep the status current and delete rows that are pure noise. The target note holds the detail, the sheet holds the ranking.
 
+### Lessons file
+
+`lessons.md`, one per hunter, kept out of the repo. Three lines per lesson, written the same day.
+
+```markdown
+# Lessons
+
+## <bug class>
+- **Tell:** what made me look there.
+- **Check:** the test to add to the section that missed it.
+- **Reported:** date, program type, outcome.
+```
+
+**Hit looks like** A lesson that changes a checklist line or a habit. Anything else is a note, and notes belong in the target note, not here.
+
 ## Checklists
 
 The short version of everything. Open these during a hunt, not the long sections.
@@ -1705,7 +1722,7 @@ Thirty minutes of cheap checks for when a session is going nowhere.
 6. **Old API version:** `/api/v1` where the app uses `/v2`.
 7. **CORS:** `Origin: https://evil.com` on an authenticated endpoint.
 8. **Error harvest:** a bad type, bad JSON, a huge number, then read the responses.
-9. **Takeover scan** on the host list you already have: `nuclei -t takeovers`.
+9. **Takeover scan** on the host list you already have: `nuclei -l hosts.txt -tags takeover`.
 10. **JS grep** for `api`, `internal`, `admin`, `token`, `key` in bundles you already downloaded.
 
 **Hit looks like** A hit means stop the checklist and follow it until it is proven or dead. Nothing hitting is normal and it is information: the easy layer is gone, so go back to the inventory or write the session up.
