@@ -31,4 +31,4 @@ Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## One file version
 
-[METHODOLOGY.md](METHODOLOGY.md) is the whole methodology in a single file, kept as the archive of the version this repo was split from. The numbered files above are the copy I maintain, so when the two differ the numbered files are the current one.
+[METHODOLOGY.md](METHODOLOGY.md) is the whole methodology in a single file, kept in sync with the numbered files above. Read the numbered files if you want it in order; use the single file if you want to search it or take it with you. If the two ever disagree, the numbered files are the current one.
