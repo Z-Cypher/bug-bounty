@@ -274,7 +274,7 @@ Knowing what the company is before hunting it. Half the good findings come from 
 Hostnames without touching the target. Quiet, and usually enough to start.
 
 - [ ] Run several sources and merge them. No single tool has the whole picture
-- [ ] Add what the tools miss: `chaos`, urlscan.io, Shodan, Censys certificates, VirusTotal, their GitHub repos
+- [ ] Add what the tools miss: `chaos -d example.com`, urlscan.io `domain:example.com`, Shodan `hostname:example.com`, Censys certificates, VirusTotal `/domains`, their GitHub repos
 - [ ] Resolve everything, keeping CNAMEs
 - [ ] Eyeball the names: `dev-`, `staging-`, `admin-`, `jenkins`, `gitlab`, `vpn`, `old-`, `beta-`, `api-v1`. Those go first
 - [ ] Feed every new host back through resolution and probing
@@ -295,7 +295,7 @@ dnsx -l subs-all.txt -a -cname -resp -silent -o resolved.txt
 
 The biggest hostname list for free. Certificate transparency is the best single source.
 
-- [ ] Certificate transparency for the domain, then the org view for their other domains
+- [ ] Certificate transparency for the domain, then the org view (`?O=Example+Inc`) for their other domains
 - [ ] Read every DNS record type. TXT is the interesting one: SPF names the mail provider, `_dmarc` shows policy, verification records name SaaS vendors
 - [ ] Try a zone transfer. Nearly always refused, one command
 - [ ] Passive DNS: SecurityTrails, VirusTotal, DNSDumpster, ViewDNS. Each free tier sees different history
@@ -321,9 +321,9 @@ for ns in $(dig +short NS example.com); do dig axfr example.com @$ns; done
 Hosts with no DNS name, and where the infrastructure really lives.
 
 - [ ] Find the ASN on `bgp.he.net` or from a mail server
-- [ ] Get the prefixes for that ASN
+- [ ] Get the prefixes for that ASN: `bgp.he.net/AS12345#_prefixes`
 - [ ] Reverse DNS on the ranges. PTR records name internal services
-- [ ] Shodan and Censys by netblock for ports, banners and certs, without sending a packet
+- [ ] Shodan and Censys by netblock (`net:203.0.113.0/24`) for ports, banners and certs, without sending a packet
 - [ ] Pivot on TLS and favicon: `ssl:"example.com"` finds hosts whose cert names the domain even when DNS does not
 - [ ] If the ranges are AWS, Azure or GCP, stop and use cert and org searches instead
 
@@ -406,6 +406,12 @@ What runs on each host, because the stack decides which bug classes are worth yo
 
 ```bash
 httpx -l resolved.txt -title -tech-detect -status-code -web-server -cdn -silent -o probed.txt
+
+# favicon hash, then search it on Shodan
+python3 -c "
+import mmh3, requests, codecs
+r = requests.get('https://example.com/favicon.ico')
+print(mmh3.hash(codecs.encode(r.content, 'base64')))"
 ```
 
 **Hit looks like** Tech detection is a hint: a reverse proxy hides the real stack. A WAF changes how you test, not whether you test. The same app on another host is a different target.
@@ -443,7 +449,7 @@ Finding the hosts passive sources missed: dev, staging, regional, internal tools
 
 - [ ] Check for a wildcard first. If `randomstring123.example.com` resolves, every result is a lie
 - [ ] Brute force once with a good list
-- [ ] Permute the hosts you already have. This beats any wordlist because it uses their naming
+- [ ] Permute the hosts you already have. This beats any wordlist because it uses their naming: `api.example.com` becomes `api-dev`, `api-staging`, `api2`, `api-internal`, `api-admin`
 - [ ] Resolve with CNAMEs kept, then drop the noise: one IP and one title across 200 hosts is not 200 apps
 
 ```bash
@@ -717,7 +723,7 @@ Reaching data or actions that belong to someone else. The highest paying class o
 - [ ] Change one id at a time: path id, body id, header id
 - [ ] Try the nested path `/org/1/user/2` and the batch `?ids=1,2,3`
 - [ ] Try the write methods: `PUT`, `PATCH`, `DELETE` on the other account's object
-- [ ] Find admin endpoints in JS or by guessing `/api/admin/`, `/api/internal/`, `/api/staff/`, then call them as a normal user
+- [ ] Find admin endpoints in JS or by guessing `/api/admin/`, `/api/internal/`, `/api/staff/` (the globs `/api/admin/*` and `/internal/*` are the usual shapes), then call them as a normal user
 - [ ] Try `X-Original-URL` / `X-Rewrite-URL` on a 403
 
 **The method**
@@ -798,6 +804,7 @@ https://target.com.evil.com
 \/\/evil.com
 %2f%2fevil.com
 /redirect?url=//evil.com
+?next=/redirect?url=//evil.com
 ```
 
 `%E3%80%82` is the ideographic full stop, and some parsers treat it as a dot. `%23` is `#`, which cuts what the filter sees. `\` and `//` are the same thing to a browser but not to every regex. Base64 and HTML encoding are for the parameters that decode before they redirect.
@@ -890,7 +897,7 @@ A file you control on their server where it executes, or a file they serve back 
 3. **Null byte**: `shell.php%00.jpg`, `shell.asp\x00.png`. Old parsers stop at the null.
 4. **Key sensitive**: does the upload key, the storage path or the filename control where the file lands and who can read it.
 5. **Path traversal** in the filename: `../../../../var/www/html/x.php`.
-6. **Other extension**: `.php`, `.php5`, `.phtml`, `.jsp`, `.aspx`, `.html`, then `shell.php.jpg`, `shell.jpg.php`, `shell.PHP`.
+6. **Other extension**: `.php`, `.php5`, `.phtml`, `.jsp`, `.aspx`, `.html`, `.svg`, then `shell.php.jpg`, `shell.jpg.php`, `shell.PHP`.
 
 **Hit looks like** A stored file that executes is RCE; one that renders is stored XSS. A separate user-content domain is safe; their own origin is not.
 
@@ -990,6 +997,7 @@ A parameter that takes a filename, used to read a file or include one.
 ..%252f..%252f..%252fetc%252fpasswd
 /etc/passwd
 C:\Windows\win.ini
+..\..\..\..\Windows\win.ini
 ```
 
 The stripped line is for the filter that removes `../` once, which leaves a valid `../` behind. Double encoding is for the filter that decodes once.
@@ -1148,7 +1156,7 @@ cut -d. -f2 token | tr '_-' '/+' | base64 -d 2>/dev/null
 **What each line above is really testing**
 
 1. **Basic attack**: what does the server trust unchecked. If `role` or `tenant` is in the token and the app never re-checks it, you have escalation.
-2. **Sign none**: `alg: none` with the signature removed, accepted by a lazy library.
+2. **Sign none**: `alg:none` with the signature removed, accepted by a lazy library.
 3. **Brute force**: HS256 with a weak secret, cracked offline with `hashcat -m 16500` or `jwt_tool`. No requests to the target.
 4. **`jku`**: point the header at your own JWKS URL, sign with your key, and the server fetches yours.
 5. **`jwk`**: embed your public key in the header itself. If the server trusts it, you signed the token.
