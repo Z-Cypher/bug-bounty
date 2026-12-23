@@ -26,3 +26,5 @@ The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 
 | [checklists.md](checklists.md) | Per-endpoint checklist, quick wins, payload cheatsheet, tool commands |
 
 Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
+
+For the complete methodology in one file, see [METHODOLOGY.md](METHODOLOGY.md).
