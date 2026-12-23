@@ -138,7 +138,7 @@ Your JavaScript running in someone else's browser where it matters. Prove the se
 - [ ] Try hex
 - [ ] Try double URL encoded
 - [ ] `alert`, `confirm`, `print`, `write`, `prompt`
-- [ ] Search about the version (like Angular) and try to get XSS from it
+- [ ] Look up the framework version (Angular, jQuery, old libraries) for a known XSS gadget
 - [ ] Do not give up
 - [ ] Send a unique marker and find where it lands: body, attribute, script, JSON, header
 - [ ] Go blind where staff read data: tickets, feedback, user agent, referer, file names. The payload calls back with the DOM and cookies
@@ -336,7 +336,7 @@ The same request many times at the same instant, for an effect intended once. Th
 
 ### 16. 2FA
 
-The second factor, bypassed. Each of the four lines above is a different bug.
+The second factor, bypassed. Each line above is a different bypass, and the first four are the classic ones.
 
 - [ ] Try brute force
 - [ ] Drop page of OTP
@@ -362,7 +362,7 @@ The second factor, bypassed. Each of the four lines above is a different bug.
 
 ### 17. JWT
 
-The token the server trusts too much. The four lines above are the four attacks.
+The token the server trusts too much. The first six lines above are the six attacks.
 
 - [ ] Basic attack: decode it, read every claim, and see which one the server acts on
 - [ ] Try sign none
