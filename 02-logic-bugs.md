@@ -20,7 +20,7 @@ Data or files the app hands out that it should not. Cheap to test, and the most 
 **Where to look**
 
 1. **Directory fuzzing** finds backups, `.env`, `.git`, logs, old folders. One hit is worth a week of clicking.
-2. **Dorking** finds what they published: `site:example.com ext:env OR ext:sql OR ext:log OR ext:bak`, `intitle:"index of"`, and the GitHub side `org:example-org filename:.env`. Details in [0.5](#05-google-and-github-dorking).
+2. **Dorking** finds what they published: `site:example.com ext:env OR ext:sql OR ext:log OR ext:bak`, `intitle:"index of"`, and the GitHub side `org:example-org filename:.env`. Details in [0.5](01-recon.md#05-google-and-github-dorking).
 3. **Source code** means a `.git` you can rebuild, a `.zip` in the webroot, a source map, or a repo they forgot was public. Read it, do not dump it.
 4. **JS files** carry internal hostnames, endpoints, feature flags and sometimes keys. Grep for `api`, `internal`, `admin`, `token`, `key`.
 5. **Technology analysis** is version and stack: a version number alone is nothing, a database password is critical.
@@ -87,7 +87,7 @@ Making the app do what it never meant to, with valid requests only. The checklis
 - [ ] Change method and play
 - [ ] 2,147,483,678
 - [ ] Try reset password
-- [ ] Try integer or and decimal
+- [ ] Try integer and decimal
 - [ ] Try to delete parameters
 - [ ] Write the flow down, then skip a step: call the final endpoint directly, call step 3 before step 2, send "confirm payment" without paying
 - [ ] Abuse trials, credits, invites: trial, cancel, trial again; transfer credits; spend one from two tabs; accept an invite into another org; keep access after removal
