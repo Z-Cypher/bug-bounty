@@ -143,8 +143,6 @@ The inventory. One row per thing worth testing, in a spreadsheet or a markdown t
 
 **Hit looks like** Ten priority-1 rows means nothing is priority 1, so cap it at five. Keep the status current and delete rows that are pure noise. The target note holds the detail, the sheet holds the ranking.
 
-
-
 ### Lessons file
 
 `lessons.md`, one per hunter, kept out of the repo. Three lines per lesson, written the same day.
