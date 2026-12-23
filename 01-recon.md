@@ -5,7 +5,7 @@ Everything below is mapping, not hunting. Do the whole of it before you start on
 **The 20-minute pass.** When you only have time for the basics, this is the order:
 
 ```bash
-subfinder -d domain -all -recursive -silent > domains.txt      # collect subdomains
+subfinder -d example.com -all -recursive -silent > domains.txt  # collect subdomains
 cat domains.txt | httpx -td -title -sc > live.domains.txt       # filter live hosts
 cat live.domains.txt | grep "\.js" | httpx -mc 200 > js.txt     # JS files
 cat live.domains.txt | waybackurls > urls.txt                   # old URLs
@@ -43,7 +43,7 @@ Hostnames without touching the target. Quiet, and usually enough to start.
 subfinder -d example.com -all -silent > subs1.txt
 amass enum -passive -d example.com -o subs2.txt
 assetfinder --subs-only example.com > subs3.txt
-cat subs1.txt subs2.txt subs3.txt crtsh.txt | sort -u > subs-all.txt
+cat subs1.txt subs2.txt subs3.txt | sort -u > subs-all.txt
 dnsx -l subs-all.txt -a -cname -resp -silent -o resolved.txt
 ```
 
@@ -64,6 +64,7 @@ The biggest hostname list for free. Certificate transparency is the best single 
 ```bash
 curl -s "https://crt.sh/?q=%25.example.com&output=json" \
   | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u > crtsh.txt
+cat crtsh.txt subs-all.txt | sort -u > subs-all.txt   # fold certificates into the 0.2 list
 
 dig +short example.com ANY
 dig +short _dmarc.example.com TXT
