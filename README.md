@@ -1,3 +1,7 @@
+> Testing a scoped client engagement instead of a bounty program? Read [pentest](https://github.com/Z-Cypher/pentest): the same tests arranged as an engagement, with scope, evidence and a report.
+>
+> This repo is the bug bounty method: pick a target, hunt every class of bug on it, prove impact, write it up.
+
 # Bug bounty methodology
 
 The method I work, in the order I work it: pick a target, map it, hunt every class of bug on it, prove the impact, write it up.
