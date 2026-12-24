@@ -12,4 +12,8 @@ Where the structure and the naming come from:
 
 No licence is claimed over anyone else's work. If a line here ever looks like it came from somewhere else, that's my mistake and it should be replaced with a link instead.
 
-This repo is private. If it ever goes public, the CC BY-SA material referenced above stays CC BY-SA and the links in this file stay.
+## License
+
+This repository is public under CC BY-SA 4.0 ([LICENSE](LICENSE)), because the test numbering and the category names come from WSTG, which is CC BY-SA 4.0. All the text is mine; the license matches the guide the structure is taken from rather than a more permissive one I cannot grant over OWASP's numbering.
+
+What is not covered by that license: the material linked above keeps its own terms. WSTG v4.2 and the OWASP API Security Top 10 are CC BY-SA 4.0, HackTricks and PayloadsAllTheThings carry their own licenses, and the tool documentation belongs to its authors. A link is not a copy: if you paste their text into your notes, their license travels with that text, not this one.
