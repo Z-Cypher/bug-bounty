@@ -6,7 +6,7 @@
 
 The method I work, in the order I work it: pick a target, map it, hunt every class of bug on it, prove the impact, write it up.
 
-The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 24** are the technical bugs, then judging the finding and reporting it. Every section opens with a checklist you can tick mid-hunt, then the detail you need, then what to save as proof and the usual severity.
+The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 24** are the technical bugs, then judging the finding and reporting it. Every numbered section opens with a checklist you can tick mid-hunt, then the detail you need, then what to save as proof. The bug sections (1 to 24) also give the usual severity; recon and the process files do not, because a recon step or a report template has no severity of its own.
 
 ## How to use this
 
