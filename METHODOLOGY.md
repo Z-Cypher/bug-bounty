@@ -2,7 +2,7 @@
 
 One file, in the order you work: pick a target, map it, hunt every class of bug on it, prove the impact, write it up.
 
-The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 24** are the technical bugs, then judging the finding and reporting it. Every section opens with a checklist you can tick mid-hunt, then the detail you need, then what to save as proof and the usual severity.
+The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 24** are the technical bugs, then judging the finding and reporting it. Every numbered section opens with a checklist you can tick mid-hunt, then the detail you need, then what to save as proof. The bug sections (1 to 24) also give the usual severity; recon and the process files do not, because a recon step or a report template has no severity of its own.
 
 ## How to use this file
 
@@ -792,7 +792,7 @@ A link on their domain that sends the user somewhere else. Low alone, and a chai
 - [ ] Try `{ http:evil.com }` without `//`
 - [ ] Try `%23` or `\`
 - [ ] Try `?` after `/`, and try a long URL like `//hackerone.com/assets`
-- [ ] Registration and sign out and sign in and add phone
+- [ ] Registration, sign out, sign in, add phone
 - [ ] Send an absolute URL in `?next=`, `?redirect=`, `?return=`, `?url=`, `?continue=`, logout links, SSO callbacks
 - [ ] Test the DOM redirect: `location.href = params.get('next')`
 
@@ -885,7 +885,7 @@ A file you control on their server where it executes, or a file they serve back 
 - [ ] Try `.SVG`
 - [ ] Try `.PDF`
 - [ ] Try null byte
-- [ ] Key sensitive
+- [ ] Key sensitivity
 - [ ] Try path traversal
 - [ ] Other extension
 - [ ] Upload a `.txt` and a real `.png` first, and note the stored URL and where it is served from
@@ -1114,7 +1114,7 @@ The same request many times at the same instant, for an effect intended once. Th
 
 ### 16. 2FA
 
-The second factor, bypassed. Each line above is a different bypass, and the first four are the classic ones.
+The second factor, bypassed. Each line below is a different bypass, and the first four are the classic ones.
 
 - [ ] Try brute force
 - [ ] Drop page of OTP
@@ -1140,7 +1140,7 @@ The second factor, bypassed. Each line above is a different bypass, and the firs
 
 ### 17. JWT
 
-The token the server trusts too much. The first six lines above are the six attacks.
+The token the server trusts too much. The first six lines below are the six attacks.
 
 - [ ] Basic attack: decode it, read every claim, and see which one the server acts on
 - [ ] Try sign none
