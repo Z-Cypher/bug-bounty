@@ -10,7 +10,7 @@ The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 
 - Each checklist line is one concrete test. If you cannot say what request you would send, you are not ready to test it.
 - The proof line under each section is the minimum a report needs. Save it when you find it, not later.
 - Nothing here names a program, a target or a finding. Keep it that way in your own notes.
-- Test names follow the OWASP WSTG v4.2 vocabulary (SQL injection is WSTG-INPV-05, IDOR is WSTG-ATHZ-04), so a section here lines up with the guide's own terms. The numbering here is my hunt order, not the guide's. WSTG v4.2 is CC BY-SA 4.0. All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
+- Each bug class names the OWASP WSTG v4.2 tests it covers (SQL injection is WSTG-INPV-05, IDOR is WSTG-ATHZ-04), so a section here lines up with the guide's own terms. Four classes have no v4.2 test and say so in place: race conditions, 2FA, JWT and mass assignment. The numbering here is my hunt order, not the guide's. WSTG v4.2 is CC BY-SA 4.0. All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Contents
 
@@ -672,6 +672,8 @@ The classes where the app does what you told it and the rules are wrong. No payl
 
 ### 1. Information Disclosure
 
+**WSTG v4.2:** WSTG-INFO-05 (Review Webpage Content for Information Leakage) and WSTG-ERRH-02 (Testing for Stack Traces).
+
 Data or files the app hands out that it should not. Cheap to test, and the most common reason a report comes back Informative, so be strict about what counts.
 
 - [ ] Fuzzing directories
@@ -712,15 +714,17 @@ Data or files the app hands out that it should not. Cheap to test, and the most 
 
 ### 2. IDORs
 
+**WSTG v4.2:** WSTG-ATHZ-04 (Testing for Insecure Direct Object References).
+
 Reaching data or actions that belong to someone else. The highest paying class on most programs, and the least clever payload. This is where your two-account method does the work.
 
-- [ ] 1 - Any user ID
-- [ ] 2 - Create
-- [ ] 3 - Edit
-- [ ] 4 - Read
-- [ ] 5 - Delete
-- [ ] 6 - Add
-- [ ] 7 - Any function (could be IDOR)
+- [ ] 1 - Reach any user ID (numeric, UUID, slug, base64 of an integer)
+- [ ] 2 - Create on their account
+- [ ] 3 - Edit their object
+- [ ] 4 - Read their object
+- [ ] 5 - Delete their object
+- [ ] 6 - Add to their object (member, invite, attachment)
+- [ ] 7 - Call any function as them (could be IDOR)
 - [ ] Replay every request from account A with account B's ids
 - [ ] Change one id at a time: path id, body id, header id
 - [ ] Try the nested path `/org/1/user/2` and the batch `?ids=1,2,3`
@@ -747,6 +751,8 @@ Reaching data or actions that belong to someone else. The highest paying class o
 **Severity** Critical for another tenant's data or an admin action, high for another user's PII.
 
 ### 3. Business Logic
+
+**WSTG v4.2:** WSTG-BUSL-01 to WSTG-BUSL-09, the guide's business logic tests.
 
 Making the app do what it never meant to, with valid requests only. The checklist is the shape of it: price, amount, method, integer limits, reset, decimals, removed parameters.
 
@@ -781,6 +787,8 @@ Making the app do what it never meant to, with valid requests only. The checklis
 The classes with a payload. Work them in the order above on each endpoint you care about, roughly cheapest first.
 
 ### 4. Open Redirect
+
+**WSTG v4.2:** WSTG-CLNT-04 (Testing for Client-side URL Redirect).
 
 A link on their domain that sends the user somewhere else. Low alone, and a chain piece in auth flows.
 
@@ -819,6 +827,8 @@ https://target.com.evil.com
 
 ### 5. HTML Injection
 
+**WSTG v4.2:** WSTG-CLNT-03 (Testing for HTML Injection).
+
 Your HTML in their page, without script execution. Small on its own, and the fastest way to prove a page reflects input before you spend an hour on XSS.
 
 - [ ] Invite
@@ -836,6 +846,8 @@ Your HTML in their page, without script execution. Small on its own, and the fas
 **Severity** Low to medium, medium when it lands in an admin panel or builds a convincing phishing form on their domain.
 
 ### 6. CSRF
+
+**WSTG v4.2:** WSTG-SESS-05 (Testing for Cross Site Request Forgery).
 
 Making the victim's browser do something they did not intend.
 
@@ -856,6 +868,8 @@ Making the victim's browser do something they did not intend.
 **Severity** Medium for a sensitive action, high if it leads to takeover.
 
 ### 7. Clickjacking
+
+**WSTG v4.2:** WSTG-CLNT-09 (Testing for Clickjacking).
 
 Framing their page and getting a click. Only a finding when the click does something worth money or access.
 
@@ -879,6 +893,8 @@ Framing their page and getting a click. Only a finding when the click does somet
 **Severity** Low with nothing sensitive to click, medium to high for a sensitive action.
 
 ### 8. File Upload
+
+**WSTG v4.2:** WSTG-BUSL-08 (Test Upload of Unexpected File Types) and WSTG-BUSL-09 (Test Upload of Malicious Files).
 
 A file you control on their server where it executes, or a file they serve back to someone else.
 
@@ -908,6 +924,8 @@ A file you control on their server where it executes, or a file they serve back 
 **Severity** Critical for code execution, high for reading config or secrets, medium for HTML or SVG XSS.
 
 ### 9. XSS
+
+**WSTG v4.2:** WSTG-INPV-01 (Testing for Reflected Cross Site Scripting), WSTG-INPV-02 (Testing for Stored Cross Site Scripting) and WSTG-CLNT-01 (Testing for DOM-based Cross Site Scripting).
 
 Your JavaScript running in someone else's browser where it matters. Prove the session, not `alert(1)`.
 
@@ -948,6 +966,8 @@ The encoding lines above are for the filters that only block the plain shape: Un
 
 ### 10. SQL Injection
 
+**WSTG v4.2:** WSTG-INPV-05 (Testing for SQL Injection).
+
 Getting the database to answer questions it should not.
 
 - [ ] Search in any parameter (id, or check stock)
@@ -977,6 +997,8 @@ Confirm only. Never `--dump`, never `--os-shell` on a live target.
 **Severity** Critical for confirmed injection with data access, high for blind with control, medium for a query leak.
 
 ### 11. Local File Include
+
+**WSTG v4.2:** WSTG-ATHZ-01 (Testing Directory Traversal File Include), and the file-inclusion sub-test WSTG-INPV-11.1 (Testing for Local File Inclusion).
 
 A parameter that takes a filename, used to read a file or include one.
 
@@ -1012,6 +1034,8 @@ The stripped line is for the filter that removes `../` once, which leaves a vali
 
 ### 12. CORS
 
+**WSTG v4.2:** WSTG-CLNT-07 (Testing Cross Origin Resource Sharing).
+
 Reading data across origins. Only a bug when credentials come with it.
 
 - [ ] Search any response with data
@@ -1035,6 +1059,8 @@ curl -s -I https://api.example.com/me -H 'Origin: https://evil.com'
 
 ### 13. Host Header Attacks
 
+**WSTG v4.2:** WSTG-INPV-17 (Testing for Host Header Injection).
+
 The app trusting a host you control. Ends in password reset takeover, cache poisoning, or a redirect you own.
 
 - [ ] Access local resources
@@ -1055,6 +1081,8 @@ The app trusting a host you control. Ends in password reset takeover, cache pois
 **Severity** High for poisoning all users or host header takeover, medium for deception of your own page.
 
 ### 14. SSRF
+
+**WSTG v4.2:** WSTG-INPV-19 (Testing for Server-Side Request Forgery).
 
 Making the server send a request you control. Access to internal resources is the point.
 
@@ -1088,6 +1116,8 @@ http://evil.com#@127.0.0.1
 
 ### 15. Race Conditions
 
+**WSTG v4.2:** no matching test. The guide has no concurrency test; WSTG-BUSL-04 (Test for Process Timing) is about timing, not races.
+
 The same request many times at the same instant, for an effect intended once. The "limit race": the limit exists but the window does not.
 
 - [ ] Create accounts
@@ -1114,6 +1144,8 @@ The same request many times at the same instant, for an effect intended once. Th
 
 ### 16. 2FA
 
+**WSTG v4.2:** no matching test. The guide has no second-factor test; WSTG-ATHN-04 (Testing for Bypassing Authentication Schema) is the nearest and does not cover 2FA.
+
 The second factor, bypassed. Each line below is a different bypass, and the first four are the classic ones.
 
 - [ ] Try brute force
@@ -1139,6 +1171,8 @@ The second factor, bypassed. Each line below is a different bypass, and the firs
 **Severity** High to critical for takeover, medium for a single-endpoint bypass.
 
 ### 17. JWT
+
+**WSTG v4.2:** no matching test. v4.2 tests the session, not the token: nothing there covers the JWT header, the signature or `alg: none`.
 
 The token the server trusts too much. The first six lines below are the six attacks.
 
@@ -1172,6 +1206,8 @@ cut -d. -f2 token | tr '_-' '/+' | base64 -d 2>/dev/null
 
 ### 18. Authentication Flows
 
+**WSTG v4.2:** WSTG-ATHN-01 to WSTG-ATHN-10, the guide's authentication tests.
+
 Register, login, reset, MFA, OAuth. Takeover is the payout.
 
 - [ ] Enumerate: register an existing email, reset one, log in with a wrong password. Compare status, body, timing
@@ -1188,7 +1224,9 @@ Register, login, reset, MFA, OAuth. Takeover is the payout.
 
 ### 19. Sessions and Cookies
 
-How the app identifies a user, and the gap between identified and authorised.
+**WSTG v4.2:** WSTG-SESS-02 (Testing for Cookies Attributes), WSTG-SESS-03 (Testing for Session Fixation) and WSTG-SESS-06 (Testing for Logout Functionality).
+
+How the app identifies a user, and the gap between identified and authorized.
 
 - [ ] Read the cookie: `HttpOnly`, `Secure`, `SameSite`, scope, expiry
 - [ ] Session fixation: grab an id before login, log in, see if it survives
@@ -1205,6 +1243,8 @@ How the app identifies a user, and the gap between identified and authorised.
 
 ### 20. Command Injection and SSTI
 
+**WSTG v4.2:** WSTG-INPV-12 (Testing for Command Injection) and WSTG-INPV-18 (Testing for Server-side Template Injection).
+
 Turning an input into code the server runs.
 
 - [ ] Arithmetic first: `; sleep 5`, `| sleep 5`, `&& sleep 5`, `$(sleep 5)`, backticks
@@ -1220,6 +1260,8 @@ Turning an input into code the server runs.
 **Severity** Critical. Object access through SSTI is critical, arithmetic only is high.
 
 ### 21. XXE and Deserialisation
+
+**WSTG v4.2:** WSTG-INPV-07 (Testing for XML Injection) for XXE. v4.2 has no test for deserialisation.
 
 Making the parser do more than parse.
 
@@ -1242,6 +1284,8 @@ Making the parser do more than parse.
 **Severity** Critical for RCE through deserialisation, high for a sensitive file read, medium for a blind callback.
 
 ### 22. Request Smuggling
+
+**WSTG v4.2:** WSTG-INPV-15 (Testing for HTTP Splitting Smuggling).
 
 Front end and back end disagreeing about where a request ends.
 
@@ -1284,6 +1328,8 @@ SMUGGLED
 
 ### 23. Mass Assignment
 
+**WSTG v4.2:** no matching test. WSTG-BUSL-01 (Test Business Logic Data Validation) is the nearest; the guide has nothing on object properties the client should not be able to set.
+
 Sending fields the client never sends and getting them accepted.
 
 - [ ] Get the object shape from `GET /api/users/me` and copy every field
@@ -1300,6 +1346,8 @@ Sending fields the client never sends and getting them accepted.
 **Severity** Critical for role or tenant change, high for bypassing payment or verification.
 
 ### 24. GraphQL
+
+**WSTG v4.2:** WSTG-APIT-01 (Testing GraphQL).
 
 Using GraphQL's flexibility against it.
 

@@ -14,7 +14,7 @@ The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 
 - Each checklist line is one concrete test. If you cannot say what request you would send, you are not ready to test it.
 - The proof line under each section is the minimum a report needs. Save it when you find it, not later.
 - Nothing here names a program, a target or a finding. Keep it that way in your own notes.
-- Test names follow the OWASP WSTG v4.2 vocabulary (SQL injection is WSTG-INPV-05, IDOR is WSTG-ATHZ-04), so a section here lines up with the guide's own terms. The numbering here is my hunt order, not the guide's. WSTG v4.2 is CC BY-SA 4.0. All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
+- Each bug class names the OWASP WSTG v4.2 tests it covers (SQL injection is WSTG-INPV-05, IDOR is WSTG-ATHZ-04), so a section here lines up with the guide's own terms. Four classes have no v4.2 test and say so in place: race conditions, 2FA, JWT and mass assignment. The numbering here is my hunt order, not the guide's. WSTG v4.2 is CC BY-SA 4.0. All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Files
 
@@ -35,4 +35,4 @@ Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## One file version
 
-[METHODOLOGY.md](METHODOLOGY.md) is the whole methodology in a single file, kept in sync with the numbered files above. Read the numbered files if you want it in order; use the single file if you want to search it or take it with you. If the two ever disagree, the numbered files are the current one.
+[METHODOLOGY.md](METHODOLOGY.md) is the whole methodology in a single file. It is generated from the numbered files above, not written by hand: change a numbered file, run `./build-methodology.sh`, and commit both. Read the numbered files if you want it in order; use the single file if you want to search it or take it with you. If the two ever disagree, the numbered files are the current one.

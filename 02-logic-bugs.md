@@ -4,6 +4,8 @@ The classes where the app does what you told it and the rules are wrong. No payl
 
 ### 1. Information Disclosure
 
+**WSTG v4.2:** WSTG-INFO-05 (Review Webpage Content for Information Leakage) and WSTG-ERRH-02 (Testing for Stack Traces).
+
 Data or files the app hands out that it should not. Cheap to test, and the most common reason a report comes back Informative, so be strict about what counts.
 
 - [ ] Fuzzing directories
@@ -44,15 +46,17 @@ Data or files the app hands out that it should not. Cheap to test, and the most 
 
 ### 2. IDORs
 
+**WSTG v4.2:** WSTG-ATHZ-04 (Testing for Insecure Direct Object References).
+
 Reaching data or actions that belong to someone else. The highest paying class on most programs, and the least clever payload. This is where your two-account method does the work.
 
-- [ ] 1 - Any user ID
-- [ ] 2 - Create
-- [ ] 3 - Edit
-- [ ] 4 - Read
-- [ ] 5 - Delete
-- [ ] 6 - Add
-- [ ] 7 - Any function (could be IDOR)
+- [ ] 1 - Reach any user ID (numeric, UUID, slug, base64 of an integer)
+- [ ] 2 - Create on their account
+- [ ] 3 - Edit their object
+- [ ] 4 - Read their object
+- [ ] 5 - Delete their object
+- [ ] 6 - Add to their object (member, invite, attachment)
+- [ ] 7 - Call any function as them (could be IDOR)
 - [ ] Replay every request from account A with account B's ids
 - [ ] Change one id at a time: path id, body id, header id
 - [ ] Try the nested path `/org/1/user/2` and the batch `?ids=1,2,3`
@@ -79,6 +83,8 @@ Reaching data or actions that belong to someone else. The highest paying class o
 **Severity** Critical for another tenant's data or an admin action, high for another user's PII.
 
 ### 3. Business Logic
+
+**WSTG v4.2:** WSTG-BUSL-01 to WSTG-BUSL-09, the guide's business logic tests.
 
 Making the app do what it never meant to, with valid requests only. The checklist is the shape of it: price, amount, method, integer limits, reset, decimals, removed parameters.
 
