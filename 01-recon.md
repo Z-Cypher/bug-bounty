@@ -85,7 +85,7 @@ Hosts with no DNS name, and where the infrastructure really lives.
 - [ ] Find the ASN on `bgp.he.net` or from a mail server
 - [ ] Get the prefixes for that ASN: `bgp.he.net/AS12345#_prefixes`
 - [ ] Reverse DNS on the ranges. PTR records name internal services
-- [ ] Shodan and Censys by netblock (`net:203.0.113.0/24`) for ports, banners and certs, without sending a packet
+- [ ] Shodan and Censys by netblock (Shodan `net:203.0.113.0/24`, Censys `host.ip:203.0.113.0/24`) for ports, banners and certs, without sending a packet
 - [ ] Pivot on TLS and favicon: `ssl:"example.com"` finds hosts whose cert names the domain even when DNS does not
 - [ ] If the ranges are AWS, Azure or GCP, stop and use cert and org searches instead
 
@@ -161,7 +161,7 @@ What runs on each host, because the stack decides which bug classes are worth yo
 - [ ] Probe everything with titles, tech and status
 - [ ] Read the headers: `Server`, `X-Powered-By`, `Via`, `CF-Ray`, `X-Vercel-Id`, `X-Amz-Cf-Id`
 - [ ] Favicon hash, then Shodan `http.favicon.hash:<hash>`
-- [ ] TLS fields: issuer, SAN list, org. Censys and Shodan search `parsed.names:example.com`
+- [ ] TLS fields: issuer, SAN list, org. Censys `host.dns.names:example.com`, Shodan `ssl:example.com`
 - [ ] Default files: `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt`, `/404`. Framework error pages name the framework
 - [ ] Product paths: `/actuator`, `/wp-login.php`, `/graphql`, `/api/swagger.json`, `/_next/`, `/server-status`
 - [ ] Test for a WAF with one bad request (`/?x=<script>`) and read the response shape

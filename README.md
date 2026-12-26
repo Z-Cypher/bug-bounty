@@ -14,7 +14,7 @@ The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 
 - Each checklist line is one concrete test. If you cannot say what request you would send, you are not ready to test it.
 - The proof line under each section is the minimum a report needs. Save it when you find it, not later.
 - Nothing here names a program, a target or a finding. Keep it that way in your own notes.
-- Test names and IDs follow OWASP WSTG v4.2 (INPV-05 is SQL injection, ATHZ-04 is IDOR), so your notes and reports line up with the guide. Structure and test IDs come from WSTG v4.2 (CC BY-SA 4.0). All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
+- Test names follow the OWASP WSTG v4.2 vocabulary (SQL injection is WSTG-INPV-05, IDOR is WSTG-ATHZ-04), so a section here lines up with the guide's own terms. The numbering here is my hunt order, not the guide's. WSTG v4.2 is CC BY-SA 4.0. All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Files
 

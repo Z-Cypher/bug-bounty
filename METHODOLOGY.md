@@ -10,7 +10,7 @@ The numbers are the hunt. **0** is recon, **1 to 3** are the logic bugs, **4 to 
 - Each checklist line is one concrete test. If you cannot say what request you would send, you are not ready to test it.
 - The proof line under each section is the minimum a report needs. Save it when you find it, not later.
 - Nothing here names a program, a target or a finding. Keep it that way in your own notes.
-- Test names and IDs follow OWASP WSTG v4.2 (INPV-05 is SQL injection, ATHZ-04 is IDOR), so your notes and reports line up with the guide. Structure and test IDs come from WSTG v4.2 (CC BY-SA 4.0). All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
+- Test names follow the OWASP WSTG v4.2 vocabulary (SQL injection is WSTG-INPV-05, IDOR is WSTG-ATHZ-04), so a section here lines up with the guide's own terms. The numbering here is my hunt order, not the guide's. WSTG v4.2 is CC BY-SA 4.0. All text is original. Sources and licence: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Contents
 
@@ -325,7 +325,7 @@ Hosts with no DNS name, and where the infrastructure really lives.
 - [ ] Find the ASN on `bgp.he.net` or from a mail server
 - [ ] Get the prefixes for that ASN: `bgp.he.net/AS12345#_prefixes`
 - [ ] Reverse DNS on the ranges. PTR records name internal services
-- [ ] Shodan and Censys by netblock (`net:203.0.113.0/24`) for ports, banners and certs, without sending a packet
+- [ ] Shodan and Censys by netblock (Shodan `net:203.0.113.0/24`, Censys `host.ip:203.0.113.0/24`) for ports, banners and certs, without sending a packet
 - [ ] Pivot on TLS and favicon: `ssl:"example.com"` finds hosts whose cert names the domain even when DNS does not
 - [ ] If the ranges are AWS, Azure or GCP, stop and use cert and org searches instead
 
@@ -401,7 +401,7 @@ What runs on each host, because the stack decides which bug classes are worth yo
 - [ ] Probe everything with titles, tech and status
 - [ ] Read the headers: `Server`, `X-Powered-By`, `Via`, `CF-Ray`, `X-Vercel-Id`, `X-Amz-Cf-Id`
 - [ ] Favicon hash, then Shodan `http.favicon.hash:<hash>`
-- [ ] TLS fields: issuer, SAN list, org. Censys and Shodan search `parsed.names:example.com`
+- [ ] TLS fields: issuer, SAN list, org. Censys `host.dns.names:example.com`, Shodan `ssl:example.com`
 - [ ] Default files: `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt`, `/404`. Framework error pages name the framework
 - [ ] Product paths: `/actuator`, `/wp-login.php`, `/graphql`, `/api/swagger.json`, `/_next/`, `/server-status`
 - [ ] Test for a WAF with one bad request (`/?x=<script>`) and read the response shape
@@ -846,7 +846,7 @@ Making the victim's browser do something they did not intend.
 - [ ] Delete account
 - [ ] Any function with impact
 - [ ] Check the token: exists, tied to the session, actually verified. Remove it, then send a wrong one
-- [ ] Check `SameSite`. `Lax` blocks most cross-site POSTs; `None` without `Secure`, or no attribute, is the opening
+- [ ] Check `SameSite`. `Lax` blocks most cross-site POSTs. `None` is the opening, and browsers only accept it with `Secure`. An absent attribute is treated as `Lax` by Chrome, Edge and Firefox, so test it instead of assuming it
 - [ ] Change the method: `GET`, `PUT`, or `POST` with `Content-Type: text/plain` (no preflight). If it accepts form encoding, a plain HTML form works
 
 **Hit looks like** CSRF on a state change is real; CSRF on logout is not. The actions on the list above are the ones that pay, because each one ends in takeover or loss of access. Email change plus password reset is the classic chain.

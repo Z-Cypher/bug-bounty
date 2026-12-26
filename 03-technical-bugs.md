@@ -68,7 +68,7 @@ Making the victim's browser do something they did not intend.
 - [ ] Delete account
 - [ ] Any function with impact
 - [ ] Check the token: exists, tied to the session, actually verified. Remove it, then send a wrong one
-- [ ] Check `SameSite`. `Lax` blocks most cross-site POSTs; `None` without `Secure`, or no attribute, is the opening
+- [ ] Check `SameSite`. `Lax` blocks most cross-site POSTs. `None` is the opening, and browsers only accept it with `Secure`. An absent attribute is treated as `Lax` by Chrome, Edge and Firefox, so test it instead of assuming it
 - [ ] Change the method: `GET`, `PUT`, or `POST` with `Content-Type: text/plain` (no preflight). If it accepts form encoding, a plain HTML form works
 
 **Hit looks like** CSRF on a state change is real; CSRF on logout is not. The actions on the list above are the ones that pay, because each one ends in takeover or loss of access. Email change plus password reset is the classic chain.
