@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerates METHODOLOGY.md from the numbered files.
 # Run from the repo root after editing any of 00- to 07-:
-#   ./build-methodology.sh
+#   bash build-methodology.sh
 # The single file is a mirror. Never edit METHODOLOGY.md by hand.
 set -euo pipefail
 cd "$(dirname "$0")"
