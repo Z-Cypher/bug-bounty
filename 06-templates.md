@@ -8,6 +8,7 @@ Copy everything below the line.
 
 ---
 
+````markdown
 ## Title
 
 `<Bug class> in <endpoint or feature> allows <actor> to <impact>`
@@ -65,6 +66,7 @@ Authorize the invoice against the session's organization on read, not only on wr
 
 - Tested with two accounts I created. No other user's data was accessed beyond the one record shown.
 - The same endpoint on `/api/v1` behaves the same way.
+````
 
 ---
 
